@@ -1,0 +1,23 @@
+<div class="employee-profile-container">
+  <div *ngIf="employee">
+    <h2>Employee Profile</h2>
+    <p><strong>ID:</strong> {{ employee.id }}</p>
+    <p><strong>First Name:</strong> {{ employee.firstName }}</p>
+    <p><strong>Last Name:</strong> {{ employee.lastName }}</p>
+    <p><strong>Email:</strong> {{ employee.email }}</p>
+    <p><strong>Department:</strong> {{ employee.department }}</p>
+
+    <div *ngIf="isAdmin" class="admin-actions">
+      <h3>Admin Actions</h3>
+      <button (click)="updateEmployee()">Save Changes</button>
+      <!-- Potentially add a form here for editing -->
+      <p><em>(Admin can edit fields directly in the display above, then click save)</em></p>
+    </div>
+
+    <button (click)="goBack()">Back to Employee List</button>
+  </div>
+
+  <div *ngIf="!employee">
+    <p>Loading employee profile...</p>
+  </div>
+</div>
